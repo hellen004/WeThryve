@@ -1,0 +1,10 @@
+<h1>WeThryve</h1>
+<h2>Login</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Login</button>
+</form>
+
+<a href="/signup/">Don't have an account? Sign Up</a>

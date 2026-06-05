@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeThryve</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FF0066",
+                        dark: "#6A0066",
+                        accent: "#934790",
+                        bgsoft: "#E8D4B7"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-bgsoft text-dark opacity-0 transition-opacity duration-1000">
+
+    <nav id="navbar"
+        class="flex justify-between items-center px-6 md:px-12 py-4 bg-bgsoft sticky top-0 z-50 transition">
+
+        <!-- LOGO -->
+        <div class="text-xl md:text-2xl font-semibold text-dark">
+            WeThryve
+        </div>
+
+        <!-- DESKTOP LINKS -->
+        <div class="hidden md:flex items-center gap-4">
+            <a href="/login/" class="hover:text-primary transition">Login</a>
+            <a href="/signup/">
+                <button class="bg-primary text-white px-4 py-2 rounded-lg hover:scale-105 transition">
+                    Sign Up
+                </button>
+            </a>
+        </div>
+
+        <!-- HAMBURGER -->
+        <button id="menuBtn" class="md:hidden text-2xl">
+            ☰
+        </button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="hidden flex flex-col items-center bg-bgsoft py-6 space-y-4 md:hidden">
+
+        <a href="/login/" class="hover:text-primary">Login</a>
+
+        <a href="/signup/">
+            <button class="bg-primary text-white px-4 py-2 rounded-lg">
+                Sign Up
+            </button>
+        </a>
+
+    </div>
+
+    <!-- HERO -->
+    <section class="h-screen flex flex-col justify-center items-center text-center px-6">
+
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">
+            Design Your Dream Life
+        </h1>
+
+        <p class="text-lg md:text-xl mb-6 max-w-xl">
+            Create vision boards and turn your goals into reality.
+        </p>
+
+        <div class="flex gap-4">
+            <a href="/signup/">
+                <button class="bg-primary text-white px-6 py-3 rounded-xl hover:scale-105 transition">
+                    Get Started
+                </button>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- IMAGE SECTION -->
+    <section id="imageSection" class="relative h-[200vh] flex justify-center">
+
+        <img src="/media/vision3.jpeg" id="heroImage"
+            class="w-3/4 rounded-2xl shadow-lg sticky top-24 transition-all duration-700 z-10">
+
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="relative z-20 py-20 px-6 opacity-0 translate-y-10 transition-all duration-700">
+
+        <h2 class="text-3xl font-bold text-center mb-12">
+            Why Use Our App?
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+
+            <div class="card opacity-0 translate-y-10 transition-all duration-700">
+                <h3 class="text-xl font-semibold mb-2">Visualize</h3>
+                <p>Create beautiful vision boards.</p>
+            </div>
+
+            <div class="card opacity-0 translate-y-10 transition-all duration-700">
+                <h3 class="text-xl font-semibold mb-2">Focus</h3>
+                <p>Set monthly and yearly goals.</p>
+            </div>
+
+            <div class="card opacity-0 translate-y-10 transition-all duration-700">
+                <h3 class="text-xl font-semibold mb-2">Achieve</h3>
+                <p>Track your progress easily.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-white text-black py-10 mt-20">
+
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+
+            <!-- BRAND -->
+            <div>
+                <h2 class="text-xl font-semibold mb-2">WeThryve</h2>
+                <p class="text-sm">
+                    Helping you visualize, plan, and achieve your dream life.
+                </p>
+            </div>
+
+            <!-- LINKS -->
+            <div>
+                <h3 class="font-semibold mb-2">Quick Links</h3>
+                <ul class="space-y-1 text-sm">
+                    <li><a href="/" class="hover:text-primary">Home</a></li>
+                    <li><a href="/signup/" class="hover:text-primary">Get Started</a></li>
+                    <li><a href="/login/" class="hover:text-primary">Login</a></li>
+                </ul>
+            </div>
+
+            <!-- CONTACT / EXTRA -->
+            <div class="mt-4 flex justify-center gap-6 text-lg">
+
+                <a href="#" class="hover:text-primary">🌐</a>
+                <a href="#" class="hover:text-primary">🐦</a>
+                <a href="#" class="hover:text-primary">📸</a>
+                <a href="#" class="hover:text-primary">💼</a>
+
+            </div>
+
+            <div>
+                <h3 class="font-semibold mb-2">Stay Inspired</h3>
+                <p class="text-sm">
+                    Build habits, track goals, and design your future.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM LINE -->
+        <div class="text-center text-sm mt-8 border-t pt-4">
+            © 2026 WeThryve. All rights reserved.
+        </div>
+
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // MENU TOGGLE
+            const menuBtn = document.getElementById("menuBtn");
+            const mobileMenu = document.getElementById("mobileMenu");
+
+            if (menuBtn) {
+                menuBtn.addEventListener("click", () => {
+                    mobileMenu.classList.toggle("hidden");
+                });
+            }
+
+            // IMAGE + PARALLAX
+            const image = document.getElementById("heroImage");
+            const imageSection = document.getElementById("imageSection");
+
+            // FEATURES
+            const features = document.getElementById("features");
+            const cards = document.querySelectorAll(".card");
+
+            let animated = false;
+
+            window.addEventListener("scroll", () => {
+                const sectionTop = imageSection.offsetTop;
+                const sectionHeight = imageSection.offsetHeight;
+                const scrollY = window.scrollY;
+
+                // Calculate how far we are inside the section
+                let progress = (scrollY - sectionTop) / sectionHeight;
+
+                // Clamp between 0 and 1
+                progress = Math.max(0, Math.min(progress, 1));
+
+                if (image) {
+                    // Scale from 1 → 1.5 max
+                    const scale = 1 + progress * 0.5;
+
+                    // Slight upward motion
+                    const translateY = progress * 50;
+
+                    image.style.transform = `scale(${scale}) translateY(${translateY}px)`;
+                }
+
+                // FEATURES
+                if (scrollY > 600 && !animated) {
+                    features.classList.remove("opacity-0", "translate-y-10");
+
+                    cards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.classList.remove("opacity-0", "translate-y-10");
+                        }, index * 200);
+                    });
+
+                    animated = true;
+                }
+            });
+
+            // PAGE FADE-IN
+            window.addEventListener("load", () => {
+                document.body.classList.remove("opacity-0");
+            });
+
+        });
+    </script>
+</body>
+
+</html>
